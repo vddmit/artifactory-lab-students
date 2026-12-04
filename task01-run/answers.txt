@@ -1,0 +1,3 @@
+Как Artifactory узнаёт, к какой базе подключиться?
+
+Docker Compose передаёт Artifactory переменные JF_SHARED_DATABASE_*. Они задают тип базы, драйвер, JDBC-адрес и учётные данные. Адрес jdbc:postgresql://postgres:5432/artifactory указывает на сервис postgres в сети Compose, порт 5432 и базу artifactory.

@@ -17,19 +17,24 @@ jobs:
           echo "${{ github.run_number }}" > myapp/VERSION
 
       - name: Упаковать артефакт
-        # 1. ВПИШИТЕ команду упаковки myapp в myapp-<номер>.tar.gz:
-        run: ____
+        run: tar -czf "myapp-${GITHUB_RUN_NUMBER}.tar.gz" -C myapp .
 
       - name: Опубликовать в Artifactory
+        env:
+          ART_USER: ${{ secrets.ART_USER }}
+          ART_PASSWORD: ${{ secrets.ART_PASSWORD }}
+          ART_URL: ${{ secrets.ART_URL }}
         run: |
-          # 2. ВПИШИТЕ флаг curl для загрузки файла:
-          CODE=$(curl -s -o /dev/null -w "%{http_code}" \
-            -u "${{ secrets.ART_USER }}:${{ secrets.ART_PASSWORD }}" \
-            ____ myapp-${{ github.run_number }}.tar.gz \
-            "${{ secrets.ART_URL }}/myapp-local/myapp/${{ github.run_number }}/myapp-${{ github.run_number }}.tar.gz")
-          # 4. ВПИШИТЕ код успешной загрузки:
-          if [ "$CODE" != "____" ]; then
-            echo "Публикация не удалась: HTTP $CODE"
+          : "${ART_USER:?Задайте секрет ART_USER}"
+          : "${ART_PASSWORD:?Задайте секрет ART_PASSWORD}"
+          : "${ART_URL:?Задайте секрет ART_URL}"
+          archive="myapp-${GITHUB_RUN_NUMBER}.tar.gz"
+          CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -u "$ART_USER:$ART_PASSWORD" \
+            -T "$archive" \
+            "${ART_URL%/}/myapp-local/myapp/${GITHUB_RUN_NUMBER}/$archive")
+          if [ "$CODE" != "201" ]; then
+            echo "Публикация не удалась: HTTP $CODE" >&2
             exit 1
           fi
           echo "Опубликовано, код $CODE"

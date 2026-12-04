@@ -10,14 +10,15 @@
 
 ```bash
 cd ../task06-build-app
-echo "print('hello from myapp v1.0.1')" > myapp/main.py
-echo "1.0.1" > myapp/VERSION
+echo "print('hello from myapp v1.0.3')" > myapp/main.py
+echo "1.0.3" > myapp/VERSION
+tar -czf myapp-1.0.3.tar.gz -C myapp .
 ```
 
 ## Шаг 2. Соберите архив новой версии
 
 ```bash
-tar -czf myapp-1.0.1.tar.gz -C myapp .
+
 ```
 
 ## Шаг 3. Опубликуйте
@@ -25,7 +26,7 @@ tar -czf myapp-1.0.1.tar.gz -C myapp .
 ВПИШИТЕ пароль:
 
 ```bash
-curl -u admin:"Vorop1612)" -T myapp-1.0.1.tar.gz \
+curl -u admin:"ВАШ_ПАРОЛЬ" -T myapp-1.0.1.tar.gz \
   http://localhost:8081/artifactory/myapp-local/myapp/1.0.1/myapp-1.0.1.tar.gz
 ```
 
